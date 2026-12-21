@@ -1,0 +1,23 @@
+https://localhost:8443 {
+    root * ./origin8443
+    file_server
+
+    header Reporting-Endpoints "csp-endpoint=\"/report-handler\""
+
+    # 'report-sha256' asks for a hash report for every script the document loads.
+    # Inline scripts aren't allowed ('unsafe-inline' is absent), so the inline script in
+    # index.html causes a csp-violation report, sent to the same endpoint.
+    header Content-Security-Policy "script-src 'self' https://localhost:9443 'report-sha256'; report-to csp-endpoint"
+
+    # Route that path to the Node app running on 3000
+    reverse_proxy /report-handler localhost:3000
+}
+
+https://localhost:9443 {
+    root * ./origin9443
+    file_server
+
+    # Allows the CORS load of cross.js (crossorigin="anonymous"), so its report has a hash.
+    # The no-CORS load of the same script gets a report with an empty hash.
+    header Access-Control-Allow-Origin "https://localhost:8443"
+}

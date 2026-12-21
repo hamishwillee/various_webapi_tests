@@ -1,0 +1,56 @@
+<!doctype html>
+<html>
+  <head>
+    <title>CSP hash reporting test page</title>
+    <style>
+      pre {
+        background: #f4f4f4;
+        border: 1px solid #ccc;
+        padding: 10px;
+        white-space: pre-wrap;
+        font-family: monospace;
+      }
+    </style>
+    <!-- External, so it isn't blocked by the policy (no 'unsafe-inline') -->
+    <script src="observer.js"></script>
+  </head>
+  <body>
+    <h1>CSP hash reporting test page</h1>
+    <p>
+      Policy:
+      <code>script-src 'self' https://localhost:9443 'report-sha256'; report-to csp-endpoint</code>
+    </p>
+    <p>
+      Hash reports (type <code>csp-hash</code>) are only sent to the server: watch the report server
+      output. You may need to close the tab before the browser sends them.
+    </p>
+
+    <h2>Scripts loaded</h2>
+    <pre id="loaded"></pre>
+
+    <h2>Expected hashes (calculated in this page)</h2>
+    <pre id="expected">Calculating...</pre>
+
+    <h2>Reports seen by ReportingObserver</h2>
+    <p>Expect one <code>csp-violation</code> (the inline script) and no <code>csp-hash</code>.</p>
+    <pre id="observed">None yet</pre>
+
+    <h2>securitypolicyviolation events</h2>
+    <p>Expect one event (the inline script) and none for the hash-reported scripts.</p>
+    <pre id="events">None yet</pre>
+
+    <!-- Same-origin: report with a hash -->
+    <script src="main.js"></script>
+
+    <!-- Cross-origin, no CORS: report with an empty hash -->
+    <script src="https://localhost:9443/cross.js?mode=no-cors"></script>
+
+    <!-- Cross-origin, CORS: report with a hash -->
+    <script src="https://localhost:9443/cross.js?mode=cors" crossorigin="anonymous"></script>
+
+    <!-- Inline: blocked by the policy, so a csp-violation report (and no hash report) -->
+    <script>
+      document.getElementById('loaded').append('inline script ran (it should not have!)\n');
+    </script>
+  </body>
+</html>

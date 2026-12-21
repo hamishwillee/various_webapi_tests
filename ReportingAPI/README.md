@@ -8,6 +8,7 @@ Manual tests and demos for the [Reporting API](https://developer.mozilla.org/en-
 |---|---|
 | [coep/](coep/README.md) | COEP / CORP violations (cross-origin embedder + resource policy) |
 | [crash/](crash/) | Crash reports (tab kill / unresponsive) |
+| [csp-hash/](csp-hash/README.md) | CSP hash reports (`'report-sha256'`) |
 | [deprecation/](deprecation/README.md) | Deprecated API usage (e.g. synchronous XHR) |
 | [document-policy/](document-policy/) | Document-Policy violations (e.g. JS Self-Profiling API blocked) |
 | [integrity-policy-violation/](integrity-policy-violation/README.md) | SRI / Integrity-Policy violations |
