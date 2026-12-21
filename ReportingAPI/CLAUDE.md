@@ -18,6 +18,7 @@ Tests cover both the in-page `ReportingObserver` JavaScript API and server-side 
 | `coep/` | COEP / CORP violations (cross-origin embedder + resource policy) |
 | `coop/` | COOP violations (cross-origin opener policy) |
 | `crash/` | Crash reports (tab kill / unresponsive) |
+| `csp-hash/` | CSP hash reports (`'report-sha256'`; second origin on `localhost:9443`) |
 | `deprecation/` | Deprecated API usage (e.g. synchronous XHR) |
 | `integrity-policy-violation/` | SRI / Integrity-Policy violations |
 | `intervention/` | Browser intervention reports (e.g. blocked autoplay, `document.write`) |
@@ -47,6 +48,7 @@ npm run start:permissions
 npm run start:integrity
 npm run start:coep
 npm run start:coop
+npm run start:csp-hash
 ```
 
 Press `Ctrl+C` to stop both processes.
